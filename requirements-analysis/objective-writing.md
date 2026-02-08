@@ -138,7 +138,7 @@ Primary business owner responsible for product success metrics, user satisfactio
 
 **Standard Markdown Format for Recording Objectives**
 
-All interview objectives MUST be recorded using the following format in `requirements/objectives.md`:
+All interview objectives MUST be recorded using the following format in `objectives/objectives.md`:
 
 ```markdown
 ## Objective: [Brief descriptive title]

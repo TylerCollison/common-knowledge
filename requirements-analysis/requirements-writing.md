@@ -8,7 +8,7 @@ This guide establishes standards for writing clear, verifiable requirements that
 
 The following methodology MUST be followed when writing requirements: 
 
-1. Analyze all objectives recorded in `objectives/*_objectives.md`
+1. Analyze all objectives recorded in `objectives/objectives.md`
 2. Following the format specified in the [Standard Format](#standard-format) section and the guidelines provided in the [Quality Criteria](#quality-criteria), [Best Practices](#best-practices), [Coverage Areas](#coverage-areas), [Types of Assumptions](#types-of-assumptions), and [Common Pitfalls to Avoid](#common-pitfalls-to-avoid) sections: 
 
    1. Breakdown all objectives into system-level requirements (as defined in the [System Level Requirements](#system-level-requirements) section) and record the system-level requirements in `requirements/system-requirements.md` according to the format specified in the [Requirement Template](#requirement-template) section
