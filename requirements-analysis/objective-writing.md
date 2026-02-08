@@ -5,12 +5,13 @@
 Objective writing is the foundation of effective requirements engineering. This guide provides systematic techniques for identifying stakeholders, conducting interviews, and gathering comprehensive objectives (stakeholder needs) that drive system development.
 
 ## Methodology
+
 The following methodology MUST be followed when writing objectives
 
 1. Begin the objective gathering process by asking for a list of relevant stakeholders
 2. Following the guidelines in the [Stakeholder Identification](#stakeholder-identification) section, ask questions to ensure that all stakeholders have been identified
 3. Record all identified stakeholders in `objectives/stakeholders.md` using the format specified in [Standard Markdown Format for Recording Stakeholders](#standard-markdown-format-for-recording-stakeholders)
-4. Interview each stakeholder in `objectives/stakeholders.md`, following the guidelines in the [Interview Planning and Preparation](#interview-planning-and-preparation) and [Objective Gathering Methodology](#objective-gathering-methodology) sections. Clearly identify the stakeholder you are interviewing at the start of each interview. Following the specifications in the [Documentation Best Practices](#documentation-best-practices) section, create an `objectives/<stakeholder_name>_objectives.md` file to record all identified objectives at the conclusion of each stakeholder interview.
+4. Interview each stakeholder in `objectives/stakeholders.md`, following the guidelines in the [Interview Planning and Preparation](#interview-planning-and-preparation) and [Objective Gathering Methodology](#objective-gathering-methodology) sections. Clearly identify the stakeholder you are interviewing at the start of each interview. Using the format specified in the [Documentation Best Practices](#documentation-best-practices) section, create an `objectives/<stakeholder_name>_objectives.md` file to record all identified objectives at the conclusion of each stakeholder interview.
 5. Ensure comprehensive objective gathering is complete by following the guidelines in the [Quality Assurance](#quality-assurance), [Common Challenges and Solutions](#common-challenges-and-solutions), and [Success Criteria](#success-criteria) sections. If there is any failure of Quality Assurance or Success Criteria, go back to step 4 and ask additional clarifying questions as needed. 
 
 ## Stakeholder Identification

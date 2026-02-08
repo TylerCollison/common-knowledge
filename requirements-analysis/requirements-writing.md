@@ -5,10 +5,21 @@
 This guide establishes standards for writing clear, verifiable requirements that effectively communicate stakeholder needs to engineering teams. Well-written requirements form the foundation for successful system development.
 
 ## Methodology
-The following methodology MUST be followed when writing requirements
 
-1. Analyze the objectives recorded in `/requirements/objectives.md`
-2. 
+The following methodology MUST be followed when writing requirements: 
+
+1. Analyze all objectives recorded in `objectives/*_objectives.md`
+2. Following the format specified in the [Standard Format](#standard-format) section and the guidelines provided in the [Quality Criteria](#quality-criteria), [Best Practices](#best-practices), [Coverage Areas](#coverage-areas), [Types of Assumptions](#types-of-assumptions), and [Common Pitfalls to Avoid](#common-pitfalls-to-avoid) sections: 
+
+   1. Breakdown all objectives into system-level requirements (as defined in the [System Level Requirements](#system-level-requirements) section) and record the system-level requirements in `requirements/system-requirements.md` according to the format specified in the [Requirement Template](#requirement-template) section
+   4. Based on the system-level requirements, identify the logical subsystems of the overall system
+   3. For each identified subsystem, further breakdown system-level requirements into subsystem requirements (as defined in the [Subsystem Requirements](#system-level-requirements) section) and record the subsystem requirements in `requirements/<subsystem_name>/<subsystem_name>-requirements.md` according to the format specified in the [Requirement Template](#requirement-template) section. This should be done one subsystem at a time.
+   4. Based on the subsystem-level requirements, identify the logical components of each subsystem
+   5. For each identified component, further breakdown system-level requirements into component requirements (as defined in the [Component Requirements](#component-requirements) section) and record the component requirements in `requirements/<subsystem_name>/<component_name>-requirements.md` according to the format specified in the [Requirement Template](#requirement-template) section. This should be done one component at a time. 
+
+3. Use a sub-agent to independently review all documentation to ensure all criteria in the [Quality Checklist](#quality-checklist) have been completed successfully. If any issues/improvements are found during review, resolve them and re-review all documentation. Repeat this review-fix cycle until there are no review comments remaining.  
+
+Ask clarifying questions throughout this process as needed. 
 
 ## Standard Format
 
@@ -111,6 +122,15 @@ Use measurable terms whenever possible:
 
 ## Coverage Areas
 
+### Functional Requirements
+- What the system must do
+- How it should behave under different conditions
+- Performance and capacity expectations
+
+### Non-Functional Requirements
+- Quality attributes (reliability, security, usability)
+- Constraints (regulatory, technical, operational)
+
 ### Interface Requirements
 
 **Internal Interfaces**
@@ -171,19 +191,6 @@ Use measurable terms whenever possible:
 
 ## Assumptions Documentation
 
-### Format for Assumptions
-
-Each requirement should include assumptions using this format:
-
-```
-(assumptions: <list_of_assumptions>)
-```
-
-### Examples
-
-- "The GPS receiver shall provide location accuracy within 5 meters (assumptions: clear sky view, no signal interference)"
-- "The battery shall provide 8 hours of operation (assumptions: normal usage patterns, ambient temperature 20°C)"
-
 ### Types of Assumptions
 
 **Environmental Assumptions**
@@ -217,37 +224,6 @@ Each requirement should include assumptions using this format:
 - Detailed implementation specifications
 - Technical constraints
 - Quality attributes
-
-## Verification Methods
-
-### Testing Approaches
-
-**Functional Testing**
-- Unit testing
-- Integration testing
-- System testing
-
-**Performance Testing**
-- Load testing
-- Stress testing
-- Benchmark testing
-
-**Validation Testing**
-- User acceptance testing
-- Operational testing
-- Compliance testing
-
-### Verification Criteria
-
-**Pass/Fail Conditions**
-- Clear success criteria
-- Measurable thresholds
-- Objective evaluation methods
-
-**Test Documentation**
-- Test procedures
-- Expected results
-- Acceptance criteria
 
 ## Common Pitfalls to Avoid
 
@@ -318,6 +294,7 @@ Requirements MUST be recorded using the following format in `requirements/requir
 
 ```markdown
 **Requirement ID:** SYS-001
+**Objective ID:**  OBJ-001
 **Statement:** "The authentication system shall verify user credentials within 2 seconds"
 **Assumptions:** Standard network conditions, typical user database size
 **Verification Method:** Performance testing with simulated user load
@@ -361,22 +338,3 @@ Requirements MUST be recorded using the following format in `requirements/requir
 - [ ] Complete and comprehensive
 - [ ] Aligns with stakeholder needs
 - [ ] Properly scoped
-
-## Integration with Other Processes
-
-### Stakeholder Analysis Connection
-- Requirements should trace back to stakeholder needs
-- Maintain clear links between interviews and requirements
-- Validate requirements with originating stakeholders
-
-### SysML Modeling Integration
-- Requirements form input for formal modeling
-- Maintain consistency between textual and model representations
-- Use requirements as basis for constraint definitions
-
-## Next Steps
-
-After writing requirements, proceed to:
-- **[Workflow Integration](workflow-integration.md)** - Understand the complete requirements process
-- **[SysML Modeling](../sysmlv2/sysml-requirements-modeling.md)** - Learn formal specification techniques
-- **[Examples](examples.md)** - See complete case studies and templates
