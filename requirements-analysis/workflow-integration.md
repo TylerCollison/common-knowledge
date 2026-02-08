@@ -8,7 +8,7 @@ This guide describes the complete end-to-end workflow for requirements analysis,
 
 ```mermaid
 graph TD
-    A[Stakeholder Identification] --> B[Needs Gathering]
+    A[Stakeholder Identification] --> B[Objective Gathering]
     B --> C[Requirements Formulation]
     C --> D[SysML Modeling]
     D --> E[Validation & Traceability]
@@ -42,8 +42,7 @@ graph TD
 ### Outputs
 - Comprehensive stakeholder list
 - Interview transcripts and notes
-- Validated stakeholder needs
-- Identified constraints and assumptions
+- Validated stakeholder objectives
 
 ## Phase 2: Requirements Writing
 
@@ -53,7 +52,7 @@ graph TD
 - Project constraints and assumptions
 
 ### Activities
-1. **Convert Needs to Requirements**
+1. **Convert Objectives to Requirements**
    - Apply standard format: "The <component> shall <verb> <description>"
    - Ensure quantitative language
    - Maintain positive statements only

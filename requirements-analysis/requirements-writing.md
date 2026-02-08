@@ -94,7 +94,7 @@ All requirements MUST follow this standard format:
 
 ### Single Thought Principle
 
-Each requirement should express only one complete thought:
+Each requirement should express only one complete thought with one subject and one predicate:
 
 **Good:** "The processor shall execute 1 million instructions per second"
 **Bad:** "The processor shall execute 1 million instructions per second and support multi-threading"
@@ -264,6 +264,8 @@ Use measurable terms whenever possible:
 Requirements MUST be recorded using the following format in `requirements/requirements.md`
 
 ```markdown
+## Requirement: [Brief descriptive title]
+
 **Requirement ID:** [Unique identifier for the requirement]
 **Objective ID:** [Unique identifier of the objective from which this requirement is derived]
 **Statement:** "The [component] shall [verb] [description]"
@@ -293,6 +295,8 @@ Requirements MUST be recorded using the following format in `requirements/requir
 ### Complete Example
 
 ```markdown
+## Requirement: Authentication System Response Time
+
 **Requirement ID:** SYS-001
 **Objective ID:**  OBJ-001
 **Statement:** "The authentication system shall verify user credentials within 2 seconds"

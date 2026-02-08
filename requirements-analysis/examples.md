@@ -45,37 +45,125 @@ This document provides comprehensive examples demonstrating the complete require
 #### Functional Requirements
 
 ```markdown
+## Requirement: Obstacle Detection Distance
+
 **Requirement ID:** AV-FUNC-001
+**Objective ID:** AV-OBJ-001
 **Statement:** "The autonomous driving system shall detect obstacles within 100 meters"
 **Assumptions:** Standard weather conditions, properly functioning sensors
 **Verification Method:** Controlled obstacle detection testing
 **Priority:** High
 **Source:** Vehicle Owner Interview
 
+### Success Criteria
+- [ ] Obstacle detection within 100 meters for 99% of test scenarios
+- [ ] System maintains detection accuracy under varying lighting conditions
+- [ ] False positive rate less than 1%
+
+### Constraints
+- Must work with existing sensor hardware
+- Cannot exceed vehicle power budget
+
+### Assumptions
+- Standard weather conditions
+- Properly functioning sensors
+- Clear line of sight
+
+### Related Requirements
+- AV-PERF-001 (Detection accuracy)
+- AV-SAF-001 (Safety system integration)
+
+---
+
+## Requirement: Manual Override Response Time
+
 **Requirement ID:** AV-FUNC-002
+**Objective ID:** AV-OBJ-002
 **Statement:** "The system shall provide manual override capability with less than 1 second response time"
 **Assumptions:** Driver is alert and capable of taking control
 **Verification Method:** Response time testing with human subjects
 **Priority:** High
 **Source:** Safety stakeholder concerns
+
+### Success Criteria
+- [ ] Override activation within 1 second for 95% of test cases
+- [ ] System transitions smoothly between autonomous and manual modes
+- [ ] No data loss during mode transition
+
+### Constraints
+- Must maintain vehicle stability during transition
+- Cannot compromise safety systems
+
+### Assumptions
+- Driver is alert and capable
+- Manual controls are functional
+- Emergency procedures are followed
+
+### Related Requirements
+- AV-SAF-002 (Emergency override procedures)
+- AV-INT-001 (Human-machine interface)
 ```
 
 #### Non-Functional Requirements
 
 ```markdown
+## Requirement: Obstacle Detection Accuracy
+
 **Requirement ID:** AV-PERF-001
+**Objective ID:** AV-OBJ-003
 **Statement:** "The obstacle detection system shall achieve 99.9% accuracy in daylight conditions"
 **Assumptions:** Standard road markings, clear weather
 **Verification Method:** Statistical analysis of detection performance
 **Priority:** High
 **Source:** Regulatory compliance requirements
 
+### Success Criteria
+- [ ] 99.9% detection accuracy in daylight conditions
+- [ ] Performance maintained across various obstacle types
+- [ ] Consistent performance across different road surfaces
+
+### Constraints
+- Must work within computational budget
+- Cannot exceed sensor limitations
+
+### Assumptions
+- Standard road markings
+- Clear weather conditions
+- Adequate sensor coverage
+
+### Related Requirements
+- AV-FUNC-001 (Obstacle detection range)
+- AV-SAF-003 (Collision avoidance)
+
+---
+
+## Requirement: Control System Encryption
+
 **Requirement ID:** AV-SEC-001
+**Objective ID:** AV-OBJ-004
 **Statement:** "The vehicle control system shall authenticate commands with 256-bit encryption"
 **Assumptions:** Standard cryptographic protocols available
 **Verification Method:** Security penetration testing
 **Priority:** Medium
 **Source:** Cybersecurity assessment
+
+### Success Criteria
+- [ ] All commands authenticated with 256-bit encryption
+- [ ] No unauthorized command execution
+- [ ] Secure key management implemented
+
+### Constraints
+- Must comply with automotive security standards
+- Cannot introduce significant latency
+
+### Assumptions
+- Standard cryptographic protocols available
+- Secure hardware components
+- Proper key management procedures
+
+### Related Requirements
+- AV-PERF-002 (System performance)
+- AV-INT-002 (External interface security)
 ```
 
 ### SysML Modeling Example
@@ -170,37 +258,125 @@ requirement def SafetyRequirements {
 #### Performance Requirements
 
 ```markdown
+## Requirement: Search Response Time
+
 **Requirement ID:** EC-PERF-001
+**Objective ID:** EC-OBJ-001
 **Statement:** "The product search shall return results within 500 milliseconds for catalog sizes up to 1 million products"
 **Assumptions:** Standard server load, optimized database indexes
 **Verification Method:** Load testing with simulated user queries
 **Priority:** High
 **Source:** Customer experience requirements
 
+### Success Criteria
+- [ ] Search results returned within 500ms for 95% of queries
+- [ ] Performance maintained under 100 concurrent users
+- [ ] Scalable to 10 million products
+
+### Constraints
+- Must work with existing database infrastructure
+- Cannot require complete system redesign
+
+### Assumptions
+- Standard server load conditions
+- Optimized database indexes
+- Normal network latency
+
+### Related Requirements
+- EC-SCAL-001 (System scalability)
+- EC-INT-001 (Database interface)
+
+---
+
+## Requirement: Checkout Process Speed
+
 **Requirement ID:** EC-PERF-002
+**Objective ID:** EC-OBJ-002
 **Statement:** "The checkout process shall complete within 30 seconds for returning customers"
 **Assumptions:** Customer payment information on file, standard network conditions
 **Verification Method:** User acceptance testing with timed scenarios
 **Priority:** High
 **Source:** Business conversion optimization
+
+### Success Criteria
+- [ ] Checkout completion within 30 seconds for 98% of transactions
+- [ ] Process maintains security throughout
+- [ ] User experience remains positive
+
+### Constraints
+- Must maintain payment security standards
+- Cannot compromise user data privacy
+
+### Assumptions
+- Customer payment information on file
+- Standard network conditions
+- Valid payment methods available
+
+### Related Requirements
+- EC-SEC-001 (Payment security)
+- EC-USR-001 (User experience)
 ```
 
 #### Security Requirements
 
 ```markdown
+## Requirement: Payment System Encryption
+
 **Requirement ID:** EC-SEC-001
+**Objective ID:** EC-OBJ-003
 **Statement:** "The payment system shall encrypt all transaction data using TLS 1.3"
 **Assumptions:** Modern browser support, valid SSL certificates
 **Verification Method:** Security audit and penetration testing
 **Priority:** Critical
 **Source:** Payment card industry compliance
 
+### Success Criteria
+- [ ] All transaction data encrypted with TLS 1.3
+- [ ] No sensitive data transmitted in clear text
+- [ ] Compliance with PCI DSS standards
+
+### Constraints
+- Must support legacy systems where necessary
+- Cannot break existing payment integrations
+
+### Assumptions
+- Modern browser support
+- Valid SSL certificates
+- Secure network infrastructure
+
+### Related Requirements
+- EC-PERF-002 (Checkout performance)
+- EC-LEG-001 (Legal compliance)
+
+---
+
+## Requirement: Multi-Factor Authentication
+
 **Requirement ID:** EC-SEC-002
+**Objective ID:** EC-OBJ-004
 **Statement:** "User authentication shall require multi-factor verification for administrative access"
 **Assumptions:** Admin users have access to secondary authentication devices
 **Verification Method:** Authentication workflow testing
 **Priority:** High
 **Source:** Security best practices
+
+### Success Criteria
+- [ ] Multi-factor authentication required for all admin access
+- [ ] Authentication tokens expire after 15 minutes
+- [ ] Failed login attempts trigger security protocols
+
+### Constraints
+- Must be user-friendly for administrators
+- Cannot compromise system availability
+
+### Assumptions
+- Admin users have secondary devices
+- Secure authentication infrastructure
+- Proper user training
+
+### Related Requirements
+- EC-ACC-001 (Access control)
+- EC-AUD-001 (Audit logging)
 ```
 
 ### SysML Modeling Examples
@@ -242,13 +418,32 @@ requirement def ECommercePlatform {
 ### Standard Requirement Template
 
 ```markdown
+## Requirement: [Brief descriptive title]
+
 **Requirement ID:** [PROJECT]-[CATEGORY]-[NUMBER]
+**Objective ID:** [OBJECTIVE-ID]
 **Statement:** "The [COMPONENT] shall [ACTION] [DESCRIPTION]"
 **Assumptions:** [LIST OF ASSUMPTIONS OR "NONE"]
 **Verification Method:** [TESTING APPROACH]
 **Priority:** [HIGH/MEDIUM/LOW]
 **Source:** [STAKEHOLDER OR DOCUMENT]
-**Rationale:** [BUSINESS OR TECHNICAL JUSTIFICATION]
+
+### Success Criteria
+- [ ] [Measurable criterion 1]
+- [ ] [Measurable criterion 2]
+- [ ] [Measurable criterion 3]
+
+### Constraints
+- [Constraint 1]
+- [Constraint 2]
+
+### Assumptions
+- [Assumption 1]
+- [Assumption 2]
+
+### Related Requirements
+- [Related requirement 1]
+- [Related requirement 2]
 ```
 
 ### Interview Template
